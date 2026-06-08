@@ -1,0 +1,66 @@
+package com.company.project.core;
+
+import com.microsoft.playwright.*;
+import java.nio.file.Paths;
+/*
+public final class BrowserManager {
+    private static final ThreadLocal<Playwright> PLAYWRIGHT = new ThreadLocal<>();
+    private static final ThreadLocal<Browser> BROWSER = new ThreadLocal<>();
+    private static final ThreadLocal<BrowserContext> CONTEXT = new ThreadLocal<>();
+    private static final ThreadLocal<Page> PAGE = new ThreadLocal<>();
+
+    private BrowserManager() {}
+
+    public static void start() {
+        Playwright playwright = Playwright.create();
+        BrowserType browserType = switch (TestConfig.get("browser").toLowerCase()) {
+            case "firefox" -> playwright.firefox();
+            case "webkit" -> playwright.webkit();
+            default -> playwright.chromium();
+        };
+
+        Browser browser = browserType.launch(new BrowserType.LaunchOptions()
+                .setHeadless(TestConfig.getBoolean("headless")));
+
+        Browser.NewContextOptions options = new Browser.NewContextOptions()
+                .setViewportSize(TestConfig.getInt("viewport.width"), TestConfig.getInt("viewport.height"))
+                .setIgnoreHTTPSErrors(true)
+                .setRecordVideoDir(Paths.get("target/videos"));
+
+        BrowserContext context = browser.newContext(options);
+        context.setDefaultTimeout(TestConfig.getInt("timeout.ms"));
+        context.tracing().start(new Tracing.StartOptions()
+                .setScreenshots(true)
+                .setSnapshots(true)
+                .setSources(true));
+
+        PLAYWRIGHT.set(playwright);
+        BROWSER.set(browser);
+        CONTEXT.set(context);
+        PAGE.set(context.newPage());
+    }
+
+    public static Page page() {
+        return PAGE.get();
+    }
+
+    public static BrowserContext context() {
+        return CONTEXT.get();
+    }
+
+    public static void stop(String scenarioName, boolean failed) {
+        try {
+            if (CONTEXT.get() != null) {
+                String safeName = scenarioName.replaceAll("[^a-zA-Z0-9-_]", "_");
+                CONTEXT.get().tracing().stop(new Tracing.StopOptions()
+                        .setPath(Paths.get("target/traces/" + safeName + ".zip")));
+                CONTEXT.get().close();
+            }
+        } finally {
+            if (BROWSER.get() != null) BROWSER.get().close();
+            if (PLAYWRIGHT.get() != null) PLAYWRIGHT.get().close();
+            PAGE.remove(); CONTEXT.remove(); BROWSER.remove(); PLAYWRIGHT.remove();
+        }
+    }
+}
+*/

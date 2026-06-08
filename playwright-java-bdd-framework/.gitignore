@@ -1,0 +1,12 @@
+target/
+.idea/
+*.iml
+.DS_Store
+auth/*.json
+reports/
+allure-results/
+allure-report/
+test-results/
+playwright-report/
+*.log
+.env

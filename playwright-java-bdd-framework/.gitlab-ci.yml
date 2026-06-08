@@ -1,0 +1,29 @@
+stages:
+  - test
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+  BROWSER: "chromium"
+  HEADLESS: "true"
+
+cache:
+  paths:
+    - .m2/repository
+
+playwright-smoke:
+  image: mcr.microsoft.com/playwright/java:v1.45.0-jammy
+  stage: test
+  script:
+    - mvn clean test -Dcucumber.filter.tags="@Smoke" -Dbrowser=$BROWSER -Dheadless=$HEADLESS
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths:
+      - target/cucumber-report.html
+      - target/cucumber.json
+      - target/cucumber.xml
+      - target/traces/
+      - target/screenshots/
+      - target/videos/
+    reports:
+      junit: target/cucumber.xml

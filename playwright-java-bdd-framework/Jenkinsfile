@@ -1,0 +1,39 @@
+pipeline {
+    agent any
+
+    tools {
+        jdk 'jdk17'
+        maven 'maven3'
+    }
+
+    parameters {
+        string(name: 'TAGS', defaultValue: '@Smoke', description: 'Cucumber tags to execute')
+        choice(name: 'BROWSER', choices: ['chromium', 'firefox', 'webkit'], description: 'Browser')
+        choice(name: 'HEADLESS', choices: ['true', 'false'], description: 'Headless mode')
+    }
+
+    stages {
+        stage('Checkout') {
+            steps { checkout scm }
+        }
+
+        stage('Install Playwright Browsers') {
+            steps {
+                sh 'mvn -q exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install --with-deps ${BROWSER}"'
+            }
+        }
+
+        stage('Tests') {
+            steps {
+                sh 'mvn clean test -Dcucumber.filter.tags="${TAGS}" -Dbrowser=${BROWSER} -Dheadless=${HEADLESS}'
+            }
+        }
+    }
+
+    post {
+        always {
+            junit allowEmptyResults: true, testResults: 'target/cucumber.xml'
+            archiveArtifacts allowEmptyArchive: true, artifacts: 'target/**/*.html,target/**/*.json,target/**/*.zip,target/screenshots/*.png,target/videos/*'
+        }
+    }
+}
